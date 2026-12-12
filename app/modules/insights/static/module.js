@@ -172,7 +172,20 @@ function draw(el, ctx) {
 
 function bubble(t) {
   return `<div class="msg me">${esc(t.q)}</div>` +
-    (t.a === null ? `<div class="msg ai typing"><span></span><span></span><span></span></div>` : `<div class="msg ai">${esc(t.a).replace(/\n/g, "<br>")}</div>`);
+    (t.a === null ? `<div class="msg ai typing"><span></span><span></span><span></span></div>` : `<div class="msg ai">${md(t.a)}</div>`);
+}
+
+// Minimal, safe formatting for answers: escape first, then **bold** and "- " bullets.
+function md(text) {
+  const lines = esc(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").split("\n");
+  let html = "", inList = false;
+  for (const line of lines) {
+    const m = line.match(/^\s*[-*•]\s+(.*)/);
+    if (m) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${m[1]}</li>`; continue; }
+    if (inList) { html += "</ul>"; inList = false; }
+    html += line.trim() ? `<p>${line}</p>` : "";
+  }
+  return html + (inList ? "</ul>" : "");
 }
 
 function bars(rows, cur, compact = false) {

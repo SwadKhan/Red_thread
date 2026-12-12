@@ -46,3 +46,6 @@
 .mod-insights .chat-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .mod-insights .chat-form input { min-width: 0; height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper); font: inherit; color: var(--ink); }
 .mod-insights .chat-form .btn { width: 48px; padding: 0; }
+.mod-insights .msg.ai p { margin: 0 0 6px; }
+.mod-insights .msg.ai p:last-child { margin-bottom: 0; }
+.mod-insights .msg.ai ul { margin: 0 0 6px; padding-left: 1.1em; }
