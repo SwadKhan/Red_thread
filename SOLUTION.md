@@ -1,7 +1,7 @@
 # SOLUTION.md
 
 **Тим / Team:** Red Thread (team50)
-**Членови / Members:** S M Khan (Swad Mustasin Khan), SSTM, Richill21
+**Членови / Members:** Swad Mustasin Khan, Kenan Kitt, Richard Montalvo
 **Тема / Theme:** 3. Документи и архиви / Documents and archives (invoices and forms), with 11. Доверлива ВИ / Trustworthy AI
 
 ## 1. Идеја / Idea
