@@ -1,12 +1,15 @@
 """Embassy module: your home country's embassy or consulate in the country you are in.
 
 Source: OpenStreetMap (diplomatic offices tagged office=diplomatic / amenity=embassy with country=<sending
-country>), queried through the public Overpass API. Results are cached for 24 hours.
+country>). For North Macedonia a snapshot is bundled in data/MK.json (instant, works even when the public
+Overpass servers are overloaded); other host countries are queried live through Overpass and cached for 24 hours.
 """
 from __future__ import annotations
 
+import json
 import re
 import time
+from pathlib import Path
 
 import httpx
 from fastapi import APIRouter, HTTPException, Query, Request
@@ -29,6 +32,7 @@ OVERPASS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 TTL = 24 * 3600
+DATA = Path(__file__).resolve().parent / "data"
 _cache: dict[str, tuple[float, dict]] = {}
 
 KINDS = {  # OSM diplomatic=* value -> label, sort rank
@@ -52,11 +56,16 @@ def _kind(t: dict) -> tuple[str, int] | None:
     if t.get("embassy") == "residence" or t.get("diplomatic") in {"ambassadors_residence", "residence"}:
         return None
     d = t.get("diplomatic") or ""
+    c = t.get("consulate") or ""
     if t.get("embassy") == "high_commission":
-        d = "high_commission"
+        return KINDS["high_commission"]
+    if c in {"honorary_consul", "honorary_consulate"}:
+        return KINDS["honorary_consulate"]
+    if c == "consulate_general":
+        return KINDS["consulate_general"]
     if d in KINDS:
         return KINDS[d]
-    if t.get("consulate"):
+    if c:
         return KINDS["consulate"]
     if t.get("amenity") == "embassy" or not d:
         return KINDS["embassy"]
@@ -105,16 +114,31 @@ def _parse(elements: list[dict]) -> list[dict]:
     return out
 
 
+def _snapshot(host: str) -> list[dict] | None:
+    f = DATA / f"{host}.json"
+    if not f.is_file():
+        return None
+    return json.loads(f.read_text(encoding="utf-8")).get("elements") or []
+
+
+def _sends(t: dict, home: str) -> bool:
+    return home in [x.strip().upper() for x in (t.get("country") or "").split(";")]
+
+
 async def _overpass(q: str) -> dict:
     last: Exception | None = None
-    async with httpx.AsyncClient(timeout=30, headers={"User-Agent": "ErasmusHelper/1.0 (Team Red Thread hackathon app)"}) as c:
-        for url in OVERPASS:
-            try:
-                r = await c.post(url, data={"data": q})
-                r.raise_for_status()
-                return r.json()
-            except Exception as e:  # noqa: BLE001 - try the next public mirror
-                last = e
+    async with httpx.AsyncClient(timeout=45, headers={"User-Agent": "ErasmusHelper/1.0 (Team Red Thread hackathon app)"}) as c:
+        for attempt in range(2):
+            for url in OVERPASS:
+                try:
+                    r = await c.post(url, data={"data": q})
+                    r.raise_for_status()
+                    data = r.json()
+                    if "elements" in data:
+                        return data
+                    raise RuntimeError("Unexpected Overpass answer")
+                except Exception as e:  # noqa: BLE001 - busy or broken mirror: try the next one
+                    last = e
     raise last or RuntimeError("Overpass unavailable")
 
 
@@ -126,6 +150,10 @@ async def find(request: Request, home: str = Query(min_length=2, max_length=2), 
         raise HTTPException(400, "Unknown country.")
     if home == current:
         return {"home": home, "current": current, "same": True, "missions": []}
+    snap = _snapshot(current)
+    if snap is not None:
+        return {"home": home, "current": current, "same": False, "source": "OpenStreetMap contributors",
+                "missions": _parse([e for e in snap if _sends(e.get("tags") or {}, home)])}
     key = f"{home}>{current}"
     hit = _cache.get(key)
     if hit and time.time() - hit[0] < TTL:
