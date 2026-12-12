@@ -30,5 +30,6 @@ Via the VEZILKA LiteLLM gateway: **paddleocr-v8** (reads the photo), **dots.mocr
 ## 6. Линк / Link
 
 **App:** https://red-thread-jh79.onrender.com
+**Video demo:** https://youtu.be/s56_KVnM7ys
 **Try it:** no login. Set your current and home country, open **Scan**, upload a menu or receipt, save it, then open **History → Insights**. The first load may take up to a minute.
 **Code:** https://github.com/SwadKhan/Red_thread
