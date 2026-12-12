@@ -6,9 +6,10 @@ A mobile-first travel helper. Set the country you are in and your home country, 
 
 | Module | What it does |
 |---|---|
-| **Scan** | Read a menu, price tag or receipt; translate each item; convert each price to your home currency; save it to History. |
-| **History** | Every scanned item: country, translated name, price in local currency, price in home currency, date. |
+| **Scan** (star feature) | Point the camera at a menu, price tag or receipt: every item in the frame is translated and every price converted to your home currency; save it to History. |
+| **History** | Every scanned item (country, translated name, local price, home-currency price, date), with an **Insights** tab: spending stats and an assistant that answers questions about your purchases. |
 | **Exchange** | Current rate between the two currencies (public rates API). |
+| **Embassy** | Your home country's embassy or consulate in the current country, with a Google Maps button (OpenStreetMap data). Says so if there is none. |
 | **Weather** | Weather now and the next days in the current country. |
 | **Advisory** | Official public travel advice for the current country. |
 

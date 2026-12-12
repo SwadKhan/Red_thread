@@ -19,6 +19,7 @@ MODULE = {
     "title": "Insights",
     "subtitle": "Stats & ask AI",
     "order": 25,
+    "home": False,  # opened from the Insights tab inside History, not from the home screen
     "icon": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
 }
 

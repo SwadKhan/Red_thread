@@ -1,4 +1,7 @@
 /* History module. All rules under .mod-history */
+.mod-history .hs-tabs { display: flex; width: 100%; margin-bottom: 14px; }
+.mod-history .hs-tabs button { flex: 1; padding: 9px 12px; }
+.mod-history .hs-tabs button[aria-selected="true"] { background: var(--red); color: #fff; }
 .mod-history .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
 .mod-history .chips button { flex: none; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: .85rem; font-weight: 650; color: var(--ink-2); }
 .mod-history .chips button[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #fff; }

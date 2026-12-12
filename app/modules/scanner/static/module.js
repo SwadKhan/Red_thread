@@ -25,7 +25,9 @@ export function mount(el, ctx) {
 
       <div class="sc-capture" id="sc-capture">
         <div class="sc-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <p class="sc-hint">Photograph a <b>menu</b>, <b>price tag</b> or <b>receipt</b>. Hold the phone steady, fill the frame, avoid glare.</p>
+        <p class="sc-lead"><b>Translate and convert in one shot.</b></p>
+        <p class="sc-hint">Point your camera at a <b>menu</b>, <b>price tag</b> or <b>receipt</b>. Every item in the frame is translated, and every price is converted from ${esc(cur.currency)} to ${esc(home.currency)}.</p>
+        <p class="sc-tip">Hold the phone steady, fill the frame, avoid glare.</p>
         <div class="sc-actions">
           <label class="btn btn-primary">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>

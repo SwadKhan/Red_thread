@@ -1,0 +1,14 @@
+/* Embassy module. All rules under .mod-embassy */
+.mod-embassy .em-pair { margin: 0 0 14px; font-weight: 700; font-size: .95rem; }
+.mod-embassy .em-pair span { color: var(--ink-3); font-weight: 550; margin: 0 2px; }
+.mod-embassy .em-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.mod-embassy .em-card { padding: 16px; display: grid; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.mod-embassy .em-kind { justify-self: start; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--red-ink); background: var(--red-soft); padding: 3px 8px; border-radius: 999px; }
+.mod-embassy .em-name { margin: 6px 0 2px; font-size: 1.05rem; line-height: 1.3; }
+.mod-embassy .em-line { margin: 0; color: var(--ink-2); font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
+.mod-embassy .em-line a { color: var(--red-ink); font-weight: 600; }
+.mod-embassy .em-muted { color: var(--ink-3); }
+.mod-embassy .em-map { margin-top: 10px; }
+.mod-embassy .em-map svg { width: 18px; height: 18px; }
+.mod-embassy .em-src { margin: 14px 0 0; font-size: .78rem; }
+.mod-embassy .em-retry { margin-top: 12px; }

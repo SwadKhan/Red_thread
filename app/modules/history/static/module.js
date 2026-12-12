@@ -3,8 +3,66 @@ import { history } from "/static/js/history-store.js";
 import { esc, money, when } from "/static/js/ui.js";
 
 let onChange = null;
+let insights = null;   // the Insights module, mounted inside the Insights tab
 
-export function mount(el, ctx) {
+export function mount(root, ctx) {
+  let tab = ctx.store.get("tab", "list");
+  root.innerHTML = `
+    <div class="mod-history">
+      <div class="seg hs-tabs" role="tablist" aria-label="History view">
+        <button role="tab" data-tab="list" aria-selected="${tab === "list"}">Purchases</button>
+        <button role="tab" data-tab="insights" aria-selected="${tab === "insights"}">Insights</button>
+      </div>
+    </div>
+    <div id="hs-pane"></div>`;
+  root.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.tab === tab) return;
+    tab = b.dataset.tab;
+    ctx.store.set("tab", tab);
+    root.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    show();
+  }));
+
+  const show = async () => {
+    stopPane();
+    const pane = document.createElement("div");
+    root.querySelector("#hs-pane").replaceWith(pane);
+    pane.id = "hs-pane";
+    if (tab === "insights") {
+      ensureCss("insights");
+      try {
+        const mod = await import("/modules/insights/module.js");
+        if (!pane.isConnected) return;
+        await mod.mount(pane, ctx);
+        insights = mod;
+      } catch (err) {
+        console.error("[history > insights]", err);
+        pane.innerHTML = `<div class="error">Insights could not be loaded. Please try again.</div>`;
+      }
+    } else {
+      showList(pane, ctx);
+    }
+  };
+  show();
+}
+
+function stopPane() {
+  if (onChange) window.removeEventListener("rt:history", onChange);
+  onChange = null;
+  if (insights) { try { insights.unmount?.(); } catch (e) { console.error(e); } }
+  insights = null;
+}
+
+function ensureCss(id) {
+  if (document.getElementById(`css-${id}`)) return;
+  const link = document.createElement("link");
+  link.id = `css-${id}`;
+  link.rel = "stylesheet";
+  link.href = `/modules/${id}/module.css`;
+  document.head.appendChild(link);
+}
+
+function showList(el, ctx) {
   let filter = ctx.store.get("filter", "all");
 
   const render = () => {
@@ -81,8 +139,7 @@ export function mount(el, ctx) {
 }
 
 export function unmount() {
-  if (onChange) window.removeEventListener("rt:history", onChange);
-  onChange = null;
+  stopPane();
 }
 
 function exportCsv(list) {

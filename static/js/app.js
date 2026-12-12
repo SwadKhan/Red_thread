@@ -94,8 +94,9 @@ function renderGrid() {
     grid.innerHTML = `<p class="empty">No modules available.</p>`;
     return;
   }
-  grid.innerHTML = state.modules.map((m, i) => `
-    <a class="tile" href="#/m/${m.id}" style="--i:${i}">
+  const tiles = state.modules.filter((m) => m.home !== false);   // home:false = reached from inside another module
+  grid.innerHTML = tiles.map((m, i) => `
+    <a class="tile${m.featured ? " tile-featured" : ""}" href="#/m/${m.id}" style="--i:${i}">
       <span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${m.icon || ""}</svg></span>
       <span class="tile-title">${m.title}</span>
       ${m.subtitle ? `<span class="tile-sub">${m.subtitle}</span>` : ""}
@@ -162,6 +163,7 @@ const PAGES = {
           <h3>Data</h3>
           <ul>
             <li>Country, currency and language data: Unicode CLDR.</li>
+            <li>Embassies and consulates: © OpenStreetMap contributors (ODbL).</li>
             <li>Exchange rates, weather and travel advice: public sources, credited inside each feature.</li>
           </ul>
         </section>`;
