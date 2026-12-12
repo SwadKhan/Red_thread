@@ -33,11 +33,7 @@ MODULE = {
 router = APIRouter()
 
 MAX_BYTES = 8 * 1024 * 1024
-OCR_PROMPT = (
-    "Transcribe all text in this image exactly as written, line by line, keeping the original "
-    "language and script (Cyrillic or Latin). Keep each item name on the same line as its price. "
-    "Do not translate. Do not add commentary."
-)
+OCR_PROMPT = "Extract the text content from this image."
 
 
 def _strip_reasoning(text: str) -> str:
@@ -81,15 +77,38 @@ def parse_price(value) -> float | None:
     return v if 0 <= v < 1e9 else None
 
 
+PRICE_RE = re.compile(r"\d[\d.,]*\s*(?:ден|den|mkd|€|eur|\$|lv|лв|din|дин|kn|ft|zł|kč|tl|₺|£)?", re.I)
+
+
+def _ocr_score(text: str) -> int:
+    """Rough quality score: price-like numbers plus letters, minus CJK noise (a sign of a hallucinated read)."""
+    if not text:
+        return -1
+    prices = len(PRICE_RE.findall(text))
+    letters = len(re.findall(r"[A-Za-zА-Яа-яЀ-ӿ]", text))
+    cjk = len(re.findall(r"[\u3040-\u30ff\u4e00-\u9fff]", text))
+    return prices * 20 + min(letters, 400) // 10 - cjk * 5
+
+
 async def _ocr(b64: str, mime: str) -> tuple[str, str]:
+    """PaddleOCR (fine-tuned for Macedonian Cyrillic) first; dots.mocr only if Paddle's read looks poor."""
+    candidates: list[tuple[int, str, str]] = []
     try:
-        text = _strip_reasoning(await llm.ocr_dots(b64, OCR_PROMPT, mime=mime))
-        if len(text) >= 3:
-            return text, "dots.mocr"
+        t = (await llm.ocr_paddle(b64, mime=mime)).strip()
+        candidates.append((_ocr_score(t), t, "paddleocr-v8"))
     except Exception as e:  # noqa: BLE001
-        log.warning("dots.mocr failed: %s", e)
-    text = await llm.ocr_paddle(b64, mime=mime)
-    return text.strip(), "paddleocr-v8"
+        log.warning("paddleocr-v8 failed: %s", e)
+    if not candidates or candidates[0][0] < 40:
+        try:
+            t = _strip_reasoning(await llm.ocr_dots(b64, OCR_PROMPT, mime=mime))
+            candidates.append((_ocr_score(t), t, "dots.mocr"))
+        except Exception as e:  # noqa: BLE001
+            log.warning("dots.mocr failed: %s", e)
+    if not candidates:
+        raise RuntimeError("both OCR models failed")
+    best = max(candidates, key=lambda c: c[0])
+    log.info("OCR scores: %s -> %s", [(c[2], c[0]) for c in candidates], best[2])
+    return best[1], best[2]
 
 
 def _structure_prompt(ocr_text: str, src_lang: str, country: str, currency: str, target_lang: str) -> list[dict]:
