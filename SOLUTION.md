@@ -55,5 +55,4 @@ All through the VEZILKA LiteLLM gateway:
 
 ## 7. Што следува во недела / Next steps for Sunday
 
-- Tune Scan on more real Macedonian menus and receipts.
-- Add a quick spoken phrasebook using VEZILKA's Macedonian speech models (Moonshine and OmniVoice).
+<!-- 1–2 реченици: што би додале ако продолжите. / 1–2 sentences: what you would add if you continue. -->
