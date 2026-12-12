@@ -1,6 +1,6 @@
 # Erasmus Helper
 
-Made by Team **Red Thread** (team 50) for · АЈ ХАК · VEZILKA Hackathon 2026 · FINKI, Skopje
+Made by Team **Red Thread** (team 50) for АЈ ХАК · VEZILKA Hackathon 2026 · FINKI, Skopje
 
 A mobile-first travel helper. Set the country you are in and your home country, then:
 
