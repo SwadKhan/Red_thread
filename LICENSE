@@ -1,0 +1,11 @@
+Copyright (c) 2026 Team Red Thread. All rights reserved.
+
+This repository is public so that the code can be viewed, for example by hackathon judges.
+No licence is granted. Without prior written permission from Team Red Thread, you may not
+copy, modify, distribute, publish, sublicense, or use this code or any part of it, in whole
+or in part, for any purpose, commercial or non-commercial.
+
+Third-party data and services used by the app (for example OpenStreetMap data, Unicode CLDR,
+Open-Meteo, exchange-rate and travel-advice sources) remain under their own licences and terms.
+
+To ask for permission, open an issue at https://github.com/SwadKhan/Red_thread/issues.

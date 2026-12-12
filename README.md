@@ -46,3 +46,7 @@ Set `LITELLM_API_KEY` in `.env`, then run `./run.sh` and open [localhost:8000](h
 - Deployment configuration for [RepoRun](stack.yml) and [Render](render.yaml)
 
 Built by **Team Red Thread (Team 50)** for [АЈ ХАК · VEZILKA Hackathon 2026](https://vezilka.ai/hackathon/) at FINKI in Skopje.
+
+## Licence
+
+Copyright (c) 2026 Team Red Thread. All rights reserved. The code is public to view only; no use, copying or redistribution without our written permission. See [LICENSE](LICENSE).
