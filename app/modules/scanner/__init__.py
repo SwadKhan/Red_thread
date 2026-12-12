@@ -57,6 +57,8 @@ def parse_price(value) -> float | None:
     if isinstance(value, (int, float)):
         return float(value) if value >= 0 else None
     s = str(value)
+    # OCR often reads 0 as the letter o (Latin or Cyrillic) next to digits: "6о" -> "60", "1о0" -> "100".
+    s = re.sub(r"(?<=[\d.,])[oOоО]|[oOоО](?=[\d.,])", "0", s)
     s = re.sub(r"[^\d.,]", "", s).strip(".,")
     if not s:
         return None
