@@ -52,7 +52,3 @@ All through the VEZILKA LiteLLM gateway:
 4. Open **Insights** to see your stats and ask, for example, "What did I spend the most on?".
 
 **Код (опционално) / Code (optional):** https://github.com/SwadKhan/Red_thread
-
-## 7. Што следува во недела / Next steps for Sunday
-
-<!-- 1–2 реченици: што би додале ако продолжите. / 1–2 sentences: what you would add if you continue. -->
