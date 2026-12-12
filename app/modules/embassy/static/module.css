@@ -8,7 +8,7 @@
 .mod-embassy .em-line { margin: 0; color: var(--ink-2); font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
 .mod-embassy .em-line a { color: var(--red-ink); font-weight: 600; }
 .mod-embassy .em-muted { color: var(--ink-3); }
-.mod-embassy .em-map { margin-top: 10px; }
+.mod-embassy .em-map { margin-top: 10px; display: flex; width: 100%; }
 .mod-embassy .em-map svg { width: 18px; height: 18px; }
 .mod-embassy .em-src { margin: 14px 0 0; font-size: .78rem; }
 .mod-embassy .em-retry { margin-top: 12px; }

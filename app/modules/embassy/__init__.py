@@ -1,11 +1,13 @@
 """Embassy module: your home country's embassy or consulate in the country you are in.
 
 Source: OpenStreetMap (diplomatic offices tagged office=diplomatic / amenity=embassy with country=<sending
-country>). For North Macedonia a snapshot is bundled in data/MK.json (instant, works even when the public
-Overpass servers are overloaded); other host countries are queried live through Overpass and cached for 24 hours.
+country>). For North Macedonia a snapshot is bundled in data/MK.json (instant). Other host countries are
+looked up live with Nominatim (OpenStreetMap search, max 1 request per second), with Overpass as a backup.
+Live results are cached for 24 hours.
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import re
 import time
@@ -114,6 +116,49 @@ def _parse(elements: list[dict]) -> list[dict]:
     return out
 
 
+NOMINATIM = "https://nominatim.openstreetmap.org/search"
+UA = {"User-Agent": "ErasmusHelper/1.0 (Team Red Thread, VEZILKA hackathon; github.com/SwadKhan/Red_thread)",
+      "Accept-Language": "en"}
+_nom_lock = asyncio.Lock()
+_nom_last = 0.0
+
+
+async def _nominatim(home: dict, host: str) -> list[dict]:
+    """Search 'embassy <country>' and 'consulate <country>' inside the host country; keep offices of that country."""
+    global _nom_last
+    elements: list[dict] = []
+    async with httpx.AsyncClient(timeout=15, headers=UA) as c:
+        for word in ("embassy", "consulate"):
+            async with _nom_lock:  # usage policy: at most 1 request per second
+                wait = 1.05 - (time.time() - _nom_last)
+                if wait > 0:
+                    await asyncio.sleep(wait)
+                r = await c.get(NOMINATIM, params={
+                    "q": f"{word} {home['name']}", "countrycodes": host.lower(), "format": "jsonv2",
+                    "extratags": 1, "addressdetails": 1, "namedetails": 1, "limit": 40})
+                _nom_last = time.time()
+            r.raise_for_status()
+            for x in r.json():
+                if (x.get("category"), x.get("type")) not in {("office", "diplomatic"), ("amenity", "embassy")}:
+                    continue
+                tags = dict(x.get("extratags") or {})
+                tags["office" if x.get("category") == "office" else "amenity"] = x.get("type")
+                nd, a = x.get("namedetails") or {}, x.get("address") or {}
+                for k in ("name", "name:en", "official_name:en"):
+                    if nd.get(k):
+                        tags[k] = nd[k]
+                tags.setdefault("name", x.get("name") or "")
+                tags.update({k: v for k, v in {
+                    "addr:street": a.get("road"), "addr:housenumber": a.get("house_number"), "addr:postcode": a.get("postcode"),
+                    "addr:city": a.get("city") or a.get("town") or a.get("village") or a.get("municipality"),
+                }.items() if v})
+                if not _sends(tags, home["code"]):
+                    continue
+                elements.append({"type": x.get("osm_type"), "id": x.get("osm_id"),
+                                 "lat": float(x["lat"]), "lon": float(x["lon"]), "tags": tags})
+    return elements
+
+
 def _snapshot(host: str) -> list[dict] | None:
     f = DATA / f"{host}.json"
     if not f.is_file():
@@ -127,8 +172,8 @@ def _sends(t: dict, home: str) -> bool:
 
 async def _overpass(q: str) -> dict:
     last: Exception | None = None
-    async with httpx.AsyncClient(timeout=45, headers={"User-Agent": "ErasmusHelper/1.0 (Team Red Thread hackathon app)"}) as c:
-        for attempt in range(2):
+    async with httpx.AsyncClient(timeout=25, headers=UA) as c:
+        for attempt in range(1):
             for url in OVERPASS:
                 try:
                     r = await c.post(url, data={"data": q})
@@ -160,9 +205,13 @@ async def find(request: Request, home: str = Query(min_length=2, max_length=2), 
         return hit[1]
     limit(request, "embassy", max_calls=20, per_seconds=600)
     try:
-        data = await _overpass(_query(home, current))
-    except Exception as e:  # noqa: BLE001
-        raise HTTPException(502, "The map service is busy right now. Please try again in a minute.") from e
+        elements = await _nominatim(h, current)
+    except Exception:  # noqa: BLE001 - Nominatim down: fall back to Overpass
+        try:
+            elements = (await _overpass(_query(home, current))).get("elements") or []
+        except Exception as e:  # noqa: BLE001
+            raise HTTPException(502, "The map service is busy right now. Please try again in a minute.") from e
+    data = {"elements": elements}
     result = {"home": home, "current": current, "same": False, "missions": _parse(data.get("elements") or []),
               "source": "OpenStreetMap contributors"}
     _cache[key] = (time.time(), result)

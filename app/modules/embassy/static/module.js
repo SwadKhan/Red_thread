@@ -21,8 +21,9 @@ export function mount(el, ctx) {
       if (aborted) return;
       el.innerHTML = `
         <section class="mod-embassy">
-          <div class="error">The map service could not be reached. Please try again in a minute.</div>
+          <div class="error">The embassy list could not be loaded right now. Try again, or search on Google Maps.</div>
           <button class="btn em-retry" id="em-retry">Try again</button>
+          ${searchBtn(home, cur)}
         </section>`;
       el.querySelector("#em-retry").addEventListener("click", load);
       return;
@@ -35,6 +36,13 @@ export function mount(el, ctx) {
 
 export function unmount() { aborted = true; }
 
+const PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
+
+function searchBtn(home, cur) {
+  const q = encodeURIComponent(`Embassy of ${home.name} in ${cur.name}`);
+  return `<a class="btn em-map" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener noreferrer">${PIN} Search on Google Maps</a>`;
+}
+
 function view(data, home, cur) {
   const pair = `<p class="em-pair">${home.flag} ${esc(home.name)} <span>in</span> ${cur.flag} ${esc(cur.name)}</p>`;
   if (data.same) {
@@ -46,6 +54,7 @@ function view(data, home, cur) {
         <p><b>Not available.</b></p>
         <p>No ${esc(home.name)} embassy or consulate in ${esc(cur.name)} was found. ${esc(home.name)} may cover ${esc(cur.name)} from an embassy in a neighbouring country; check your foreign ministry's website.</p>
       </div>
+      ${searchBtn(home, cur)}
       <p class="muted em-src">Data: © OpenStreetMap contributors</p>`;
   }
   return `${pair}
@@ -60,8 +69,7 @@ function view(data, home, cur) {
           ${m.email ? `<p class="em-line"><a href="mailto:${esc(m.email)}">${esc(m.email)}</a></p>` : ""}
           ${m.website ? `<p class="em-line"><a href="${esc(m.website)}" target="_blank" rel="noopener noreferrer">Website</a></p>` : ""}
           <a class="btn btn-primary em-map" href="https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lon}" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-            View on Google Maps
+            ${PIN} View on Google Maps
           </a>
         </li>`).join("")}
     </ul>
