@@ -1,2 +1,23 @@
-/* Styles for the Advisory module. Keep every rule under .mod-advisory. */
-.mod-advisory {}
+/* Advisory module. All rules under .mod-advisory */
+.mod-advisory .adv-country { margin: 0 0 10px; font-size: 1.15rem; font-weight: 750; }
+.mod-advisory .adv-level { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; font-weight: 650; background: var(--paper); margin-bottom: 6px; }
+.mod-advisory .adv-num { padding: 3px 9px; border-radius: 999px; font-size: .8rem; font-weight: 800; color: #fff; background: var(--ink-3); flex: none; }
+.mod-advisory .l1 .adv-num { background: #1E8E4E; }
+.mod-advisory .l2 .adv-num { background: #D49B00; }
+.mod-advisory .l3 .adv-num { background: #E06A00; }
+.mod-advisory .l4 .adv-num { background: #C8102E; }
+.mod-advisory .muted { margin: 4px 0 0; }
+.mod-advisory .muted a { color: inherit; }
+.mod-advisory .adv-change { margin: 10px 0 0; font-size: .88rem; color: var(--ink-2); }
+.mod-advisory .adv-parts { margin-top: 12px; display: grid; gap: 8px; }
+.mod-advisory .adv-part { border-radius: var(--radius-sm); background: var(--card); border: 1px solid var(--line); }
+.mod-advisory .adv-part summary { cursor: pointer; padding: 14px 16px; font-weight: 650; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.mod-advisory .adv-part summary::-webkit-details-marker { display: none; }
+.mod-advisory .adv-part summary::after { content: "+"; font-size: 1.2rem; color: var(--ink-3); }
+.mod-advisory .adv-part[open] summary::after { content: "–"; }
+.mod-advisory .adv-body { padding: 0 16px 14px; color: var(--ink-2); line-height: 1.55; font-size: .93rem; overflow-wrap: anywhere; }
+.mod-advisory .adv-body h2, .mod-advisory .adv-body h3 { color: var(--ink); font-size: 1rem; margin: 16px 0 6px; }
+.mod-advisory .adv-body a { color: var(--red-ink); }
+.mod-advisory .adv-body table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.mod-advisory .adv-body td, .mod-advisory .adv-body th { border: 1px solid var(--line); padding: 6px; }
+.mod-advisory .adv-note { margin-top: 14px; }

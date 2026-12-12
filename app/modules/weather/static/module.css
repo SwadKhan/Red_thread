@@ -1,2 +1,26 @@
-/* Styles for the Weather module. Keep every rule under .mod-weather. */
-.mod-weather {}
+/* Weather module. All rules under .mod-weather */
+.mod-weather .wx-search { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-bottom: 12px; }
+.mod-weather .wx-search input { min-width: 0; height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); font: inherit; color: var(--ink); }
+.mod-weather .wx-search .btn { padding: 0 14px; }
+.mod-weather .wx-results { list-style: none; margin: 0 0 12px; padding: 6px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.mod-weather .wx-results button { display: grid; width: 100%; text-align: left; padding: 10px; border: 0; background: transparent; border-radius: 10px; font-weight: 650; }
+.mod-weather .wx-results button:hover { background: var(--paper); }
+.mod-weather .wx-results span { font-size: .8rem; font-weight: 500; color: var(--ink-3); }
+.mod-weather .wx-now { text-align: center; }
+.mod-weather .wx-place { margin: 0; font-weight: 650; color: var(--ink-2); }
+.mod-weather .wx-main { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 6px 0 0; }
+.mod-weather .wx-icon { font-size: 3.2rem; }
+.mod-weather .wx-temp { font-size: 3.4rem; font-weight: 800; letter-spacing: -.03em; }
+.mod-weather .wx-label { margin: 0 0 12px; color: var(--ink-2); }
+.mod-weather .wx-facts { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--ink-3); }
+.mod-weather .wx-facts b { color: var(--ink); }
+.mod-weather .wx-days { list-style: none; margin: 12px 0 0; padding: 6px 16px; }
+.mod-weather .wx-days li { display: grid; grid-template-columns: 1fr 34px 48px 80px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.mod-weather .wx-days li:last-child { border-bottom: 0; }
+.mod-weather .wx-d { font-weight: 650; }
+.mod-weather .wx-di { font-size: 1.3rem; text-align: center; }
+.mod-weather .wx-dp { font-size: .82rem; color: #2B7BB9; text-align: right; }
+.mod-weather .wx-dt { text-align: right; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.mod-weather .wx-dt b { color: var(--ink); }
+.mod-weather .wx-src { margin-top: 12px; }
+.mod-weather .wx-src a { color: inherit; }

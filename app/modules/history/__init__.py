@@ -1,14 +1,16 @@
-"""History module. Owner: <add your name>.
+"""History module. Lists items saved from Scan.
 
-Everything for this module lives in this folder:
-  __init__.py      metadata (MODULE) and the backend API (router), served at /api/history/...
-  static/module.js the screen: export mount(el, ctx) (and optionally unmount())
-  static/module.css styles, scoped under .mod-history
-Do not edit files outside this folder without telling the team.
+Data lives only in the browser (localStorage key rt.history.v1, see static/js/history-store.js),
+so there is no account and nothing personal is stored on the server.
 """
 from fastapi import APIRouter
 
-MODULE = {'title': 'History', 'subtitle': 'What you paid', 'order': 20, 'icon': '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>'}
+MODULE = {
+    "title": "History",
+    "subtitle": "What you paid",
+    "order": 20,
+    "icon": '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
+}
 
 router = APIRouter()
 

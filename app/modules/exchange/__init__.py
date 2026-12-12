@@ -1,16 +1,30 @@
-"""Exchange module. Owner: <add your name>.
+"""Exchange module: current public exchange rate between the two selected currencies, plus a converter."""
+import re
 
-Everything for this module lives in this folder:
-  __init__.py      metadata (MODULE) and the backend API (router), served at /api/exchange/...
-  static/module.js the screen: export mount(el, ctx) (and optionally unmount())
-  static/module.css styles, scoped under .mod-exchange
-Do not edit files outside this folder without telling the team.
-"""
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException, Request
 
-MODULE = {'title': 'Exchange', 'subtitle': 'Rates & conversions', 'order': 30, 'icon': '<path d="M7 7h11l-3-3M17 17H6l3 3"/>'}
+from app.core import rates
+from app.core.ratelimit import limit
+
+MODULE = {
+    "title": "Exchange",
+    "subtitle": "Rates & conversions",
+    "order": 30,
+    "icon": '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+}
 
 router = APIRouter()
+
+
+@router.get("/rate")
+async def rate(request: Request, src: str, dst: str) -> dict:
+    limit(request, "rate", max_calls=60, per_seconds=60)
+    if not (re.fullmatch(r"[A-Za-z]{3}", src) and re.fullmatch(r"[A-Za-z]{3}", dst)):
+        raise HTTPException(400, "Use 3-letter currency codes.")
+    try:
+        return await rates.get_rate(src, dst)
+    except Exception as e:  # noqa: BLE001
+        raise HTTPException(502, str(e)) from e
 
 
 @router.get("/ping")

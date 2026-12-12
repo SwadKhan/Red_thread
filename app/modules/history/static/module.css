@@ -1,2 +1,19 @@
-/* Styles for the History module. Keep every rule under .mod-history. */
-.mod-history {}
+/* History module. All rules under .mod-history */
+.mod-history .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
+.mod-history .chips button { flex: none; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: .85rem; font-weight: 650; color: var(--ink-2); }
+.mod-history .chips button[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.mod-history .hs-note { margin: 0 0 12px; }
+.mod-history .hs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mod-history .hs-item { display: flex; align-items: center; gap: 12px; padding: 12px 10px 12px 14px; border-radius: var(--radius-sm); background: var(--card); border: 1px solid var(--line); }
+.mod-history .hs-main { flex: 1; min-width: 0; }
+.mod-history .hs-main p, .mod-history .hs-price p { margin: 0; }
+.mod-history .hs-name { font-weight: 650; }
+.mod-history .hs-orig { font-size: .82rem; color: var(--ink-3); margin-top: 2px !important; }
+.mod-history .hs-meta { font-size: .76rem; color: var(--ink-3); margin-top: 4px !important; }
+.mod-history .hs-price { text-align: right; flex: none; font-variant-numeric: tabular-nums; }
+.mod-history .hs-local { font-weight: 750; }
+.mod-history .hs-home { font-size: .85rem; color: var(--red-ink); font-weight: 650; }
+.mod-history .hs-del { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; border: 0; background: transparent; color: var(--ink-3); }
+.mod-history .hs-del:hover { background: var(--red-soft); color: var(--red-ink); }
+.mod-history .hs-actions { display: grid; gap: 6px; margin-top: 16px; }
+.mod-history .hs-clear { color: var(--red-ink); }

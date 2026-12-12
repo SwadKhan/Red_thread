@@ -1,2 +1,14 @@
-/* Styles for the Exchange module. Keep every rule under .mod-exchange. */
-.mod-exchange {}
+/* Exchange module. All rules under .mod-exchange */
+.mod-exchange .card + .card { margin-top: 12px; }
+.mod-exchange .ex-big { margin: 0; font-size: 1.35rem; }
+.mod-exchange .ex-big b { color: var(--red-ink); font-variant-numeric: tabular-nums; }
+.mod-exchange .ex-inv { margin: 4px 0 10px; color: var(--ink-2); }
+.mod-exchange .muted { margin: 0; }
+.mod-exchange .muted a { color: inherit; }
+.mod-exchange .ex-field { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.mod-exchange .ex-field span { grid-column: 1 / -1; font-size: .82rem; color: var(--ink-3); font-weight: 600; }
+.mod-exchange .ex-field input { border: 0; outline: 0; background: transparent; font: inherit; font-size: 1.8rem; font-weight: 750; color: var(--ink); min-width: 0; font-variant-numeric: tabular-nums; }
+.mod-exchange .ex-field em { font-style: normal; font-weight: 700; color: var(--ink-3); }
+.mod-exchange .ex-quick { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.mod-exchange .ex-quick button { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-weight: 650; font-size: .85rem; }
+.mod-exchange .ex-note { margin-top: 12px; }

@@ -207,3 +207,36 @@ body.sheet-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- shared components for modules ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 18px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  font-weight: 650; font-size: .98rem; text-decoration: none; cursor: pointer;
+  transition: transform .15s var(--ease), background .15s, border-color .15s;
+}
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn-primary { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 8px 18px -10px rgba(200,16,46,.7); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--ink-2); width: 100%; }
+.btn svg { width: 20px; height: 20px; }
+
+.seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+.seg button { border: 0; background: transparent; padding: 7px 12px; border-radius: 9px; font-size: .85rem; font-weight: 650; color: var(--ink-2); }
+.seg button[aria-checked="true"] { background: var(--red); color: #fff; }
+
+.steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.steps li { display: flex; align-items: center; gap: 10px; color: var(--ink-3); font-weight: 600; }
+.steps li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--line); flex: none; }
+.steps li.active { color: var(--ink); }
+.steps li.active::before { border-color: var(--line); border-top-color: var(--red); animation: spin .8s linear infinite; }
+.steps li.done { color: var(--ink-2); }
+.steps li.done::before { border-color: #1E8E4E; background: #1E8E4E; }
+
+.notice { padding: 18px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); text-align: center; }
+.notice p { margin: 0 0 8px; color: var(--ink-2); }
+.notice b { color: var(--ink); }
+.notice .btn { margin-top: 8px; }
+.muted { color: var(--ink-3); font-size: .82rem; }
+.card { padding: 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }

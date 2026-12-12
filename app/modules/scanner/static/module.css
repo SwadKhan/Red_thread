@@ -1,2 +1,51 @@
-/* Styles for the Scan module. Keep every rule under .mod-scanner. */
-.mod-scanner {}
+/* Scan module. All rules under .mod-scanner */
+.mod-scanner .sc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.mod-scanner .sc-pair { font-weight: 700; font-size: .95rem; }
+.mod-scanner .sc-pair span { color: var(--ink-3); margin: 0 2px; }
+
+.mod-scanner .sc-capture { text-align: center; padding: 28px 18px 22px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.mod-scanner .sc-frame { position: relative; width: 120px; height: 120px; margin: 4px auto 18px; }
+.mod-scanner .sc-frame span { position: absolute; width: 34px; height: 34px; border: 4px solid var(--red); }
+.mod-scanner .sc-frame span:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 12px 0 0 0; }
+.mod-scanner .sc-frame span:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 12px 0 0; }
+.mod-scanner .sc-frame span:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 12px; }
+.mod-scanner .sc-frame span:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 12px 0; }
+.mod-scanner .sc-frame::after { content: ""; position: absolute; left: 14px; right: 14px; top: 50%; height: 3px; border-radius: 2px; background: var(--red); opacity: .7; animation: sc-scan 2.2s ease-in-out infinite; }
+@keyframes sc-scan { 0%,100% { transform: translateY(-38px); } 50% { transform: translateY(38px); } }
+.mod-scanner .sc-hint { color: var(--ink-2); line-height: 1.5; margin: 0 0 18px; }
+.mod-scanner .sc-actions { display: grid; gap: 10px; }
+
+.mod-scanner .sc-preview img { display: block; width: 100%; max-height: 300px; object-fit: contain; border-radius: var(--radius-sm); background: var(--card); border: 1px solid var(--line); }
+
+.mod-scanner .sc-summary { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.mod-scanner .sc-summary img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; flex: none; }
+.mod-scanner .sc-summary p { margin: 0; }
+.mod-scanner .sc-count { font-size: 1.02rem; }
+.mod-scanner .sc-rate { font-weight: 650; color: var(--red-ink); margin-top: 2px !important; }
+.mod-scanner .sc-src { font-size: .75rem; color: var(--ink-3); margin-top: 2px !important; }
+
+.mod-scanner .items { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.mod-scanner .item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--card); border: 1px solid var(--line); }
+.mod-scanner .item.low { border-color: color-mix(in srgb, #E0A100 50%, var(--line)); }
+.mod-scanner .item-main { flex: 1; min-width: 0; }
+.mod-scanner .item-main p { margin: 0; }
+.mod-scanner .item-name { font-weight: 650; }
+.mod-scanner .item-orig { font-size: .82rem; color: var(--ink-3); margin-top: 2px !important; }
+.mod-scanner .item-warn { font-size: .76rem; color: #B07A00; margin-top: 4px !important; }
+.mod-scanner .item-price { text-align: right; flex: none; }
+.mod-scanner .item-price p { margin: 0; }
+.mod-scanner .item-home { font-weight: 750; font-variant-numeric: tabular-nums; }
+.mod-scanner .item-local { font-size: .82rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+.mod-scanner .item-check { position: relative; flex: none; width: 24px; height: 24px; }
+.mod-scanner .item-check input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.mod-scanner .item-check span { display: block; width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--line); background: var(--paper); transition: background .15s, border-color .15s; }
+.mod-scanner .item-check input:checked + span { background: var(--red); border-color: var(--red); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); background-size: 16px; background-position: center; background-repeat: no-repeat; }
+.mod-scanner .item-check input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--red) 55%, transparent); outline-offset: 2px; }
+
+.mod-scanner .sc-bar { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-top: 14px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--paper) 30%); }
+.mod-scanner .saved { margin: 0; font-weight: 700; color: #1E8E4E; grid-column: 1 / -1; }
+.mod-scanner .sc-raw { margin-top: 14px; color: var(--ink-2); font-size: .85rem; }
+.mod-scanner .sc-raw summary { cursor: pointer; }
+.mod-scanner .sc-raw pre { white-space: pre-wrap; word-break: break-word; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; max-height: 260px; overflow: auto; }
+.mod-scanner #sc-cancel { margin-top: 8px; }

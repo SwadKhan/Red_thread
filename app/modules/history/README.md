@@ -10,4 +10,4 @@
 - `static/module.css`: styles, scoped under `.mod-history`.
 
 ## Status
-Placeholder. Behaviour to be agreed with the team.
+First working version. Behaviour to be fine-tuned with the team.
