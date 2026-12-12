@@ -1,4 +1,4 @@
-// Red Thread: app shell (home screen, country selection, routing, module loading).
+// Erasmus Helper (Team Red Thread): app shell (home screen, country selection, routing, module loading).
 // Modules never need changes here: they are listed by /api/modules and loaded on demand.
 
 const $ = (s) => document.querySelector(s);
@@ -151,7 +151,7 @@ const PAGES = {
     render(el) {
       el.innerHTML = `
         <section class="ack">
-          <p>Red Thread was built by team <b>Red Thread</b> at <b>АЈ ХАК · VEZILKA Hackathon 2026</b>, 12–13 December 2026, FINKI, Ss. Cyril and Methodius University in Skopje.</p>
+          <p><b>Erasmus Helper</b> was built by <b>Team Red Thread</b> at <b>АЈ ХАК · VEZILKA Hackathon 2026</b>, 12–13 December 2026, FINKI, Ss. Cyril and Methodius University in Skopje.</p>
           <h3>Thanks to</h3>
           <ul>
             <li><b>VEZILKA</b> for the models, data and infrastructure, and the mentors for their support.</li>
@@ -184,14 +184,14 @@ function showHome() {
   $("#page").hidden = true;
   $("#home").hidden = false;
   renderCountries();
-  document.title = "Red Thread";
+  document.title = "Erasmus Helper";
 }
 
 function setBar(title) {
   const c = country(state.sel.current), h = country(state.sel.home);
   $("#page-title").textContent = title;
   $("#page-pair").textContent = c || h ? `${c ? c.flag : "?"} → ${h ? h.flag : "?"}` : "";
-  document.title = `${title} · Red Thread`;
+  document.title = `${title} · Erasmus Helper`;
   $("#home").hidden = true;
   $("#page").hidden = false;
   window.scrollTo(0, 0);
@@ -239,6 +239,25 @@ function ensureCss(id) {
   document.head.appendChild(link);
 }
 
+/* ---------- theme (light / dark, remembered) ---------- */
+const prefersDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
+function effectiveTheme() {
+  const t = document.documentElement.dataset.theme;
+  return t === "light" || t === "dark" ? t : (prefersDark() ? "dark" : "light");
+}
+function syncThemeColor() {
+  const dark = effectiveTheme() === "dark";
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#0B1020" : "#164FFF");
+  $("#btn-theme").setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+}
+function toggleTheme() {
+  const next = effectiveTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("eh.theme", next); } catch {}
+  syncThemeColor();
+}
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => syncThemeColor());
+
 /* ---------- boot ---------- */
 async function boot() {
   const [countries, modules] = await Promise.all([
@@ -270,6 +289,8 @@ async function boot() {
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.pickerRole) closePicker(); });
   $("#btn-back").addEventListener("click", () => { location.hash = "#/"; });
+  $("#btn-theme").addEventListener("click", toggleTheme);
+  syncThemeColor();
   window.addEventListener("hashchange", route);
   window.addEventListener("storage", (e) => { if (e.key === KEY) { state.sel = loadSel(); renderCountries(); } });
 
@@ -279,5 +300,5 @@ async function boot() {
 
 boot().catch((err) => {
   console.error(err);
-  document.body.innerHTML = `<p style="padding:2rem;font-family:system-ui">Red Thread could not start. Please reload.</p>`;
+  document.body.innerHTML = `<p style="padding:2rem;font-family:system-ui">Erasmus Helper could not start. Please reload.</p>`;
 });
