@@ -67,3 +67,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). In short: work only inside your module f
 ## Deploy (RepoRun)
 
 RepoRun deploys what is in Git: commit and push first. In reporun.finki.net.mk set the environment values `LITELLM_API_KEY` and `LLM_MODEL` (`qwen4-9`), then deploy. App data is kept in `.stack-data/` (git-ignored).
+
+## Deploy (Render, public link)
+
+`render.yaml` is a Render Blueprint. In Render: **New → Blueprint**, select this repository, enter `LITELLM_API_KEY` when asked, then **Apply**. Render builds the Dockerfile and serves the app on `0.0.0.0:$PORT` (Render sets `PORT=10000`) at a public `https://<name>.onrender.com` address. On the free plan the service sleeps after a period without traffic and the first request after that takes a while: open the link a minute before you demo.

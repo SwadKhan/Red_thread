@@ -1,0 +1,17 @@
+# Render Blueprint: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: red-thread
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: LITELLM_BASE_URL
+        value: https://litellm.vezilka.ai/v1
+      - key: LLM_MODEL
+        value: qwen4-9
+      - key: LITELLM_API_KEY
+        sync: false   # entered in the Render dashboard, never stored in Git

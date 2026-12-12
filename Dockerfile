@@ -6,5 +6,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 COPY static ./static
 EXPOSE 8000
-# Listen on 0.0.0.0 (RepoRun rule), not localhost.
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
+# Bind to 0.0.0.0 (required by Render and RepoRun). Port: $PORT if the host sets it
+# (Render sets PORT=10000), otherwise 8000 (RepoRun, local Docker).
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips '*'"]
